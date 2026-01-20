@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 
 @Entity
+@Table(name = "app_rental")
 public class Rental {
 
     @Id
@@ -15,9 +16,11 @@ public class Rental {
     private LocalDate returnDate;
 
     @ManyToOne
+    @JoinColumn(name = "user_id")
     private User user;
 
     @ManyToOne
+    @JoinColumn(name = "vhs_id")
     private VHS vhs;
 
     public Rental() {

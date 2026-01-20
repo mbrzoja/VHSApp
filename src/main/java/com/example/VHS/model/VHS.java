@@ -3,6 +3,7 @@ package com.example.VHS.model;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "app_vhs")
 public class VHS {
 
     @Id
@@ -13,18 +14,17 @@ public class VHS {
     private String genre;
     private Integer releaseYear;
 
-    // JPA needs a no-args constructor
+
     public VHS() {
     }
 
-    // Optional convenience constructor
+
     public VHS(String title, String genre, Integer releaseYear) {
         this.title = title;
         this.genre = genre;
         this.releaseYear = releaseYear;
     }
 
-    // Getters and setters (important!)
     public Long getId() {
         return id;
     }
