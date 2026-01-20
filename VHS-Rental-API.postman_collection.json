@@ -1,0 +1,226 @@
+{
+  "info": {
+    "name": "VHS Rental API",
+    "description": "Collection for VHS Rental Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users"]
+            },
+            "description": "Retrieve all users from the system"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "VHS",
+      "item": [
+        {
+          "name": "Get All VHS",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/vhs",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vhs"]
+            },
+            "description": "Retrieve all VHS movies from the system"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Rentals",
+      "item": [
+        {
+          "name": "Get All Rentals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rentals",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rentals"]
+            },
+            "description": "Retrieve all rentals"
+          },
+          "response": []
+        },
+        {
+          "name": "Rent VHS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"vhsId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rentals/rent",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rentals", "rent"]
+            },
+            "description": "Rent a VHS movie to a user. Returns 400 if VHS is already rented or user/VHS not found. Returns 422 if validation fails (missing required fields)."
+          },
+          "response": []
+        },
+        {
+          "name": "Return VHS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/rentals/1/return",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rentals", "1", "return"]
+            },
+            "description": "Return a rented VHS. Replace '1' with the actual rental ID. Returns 400 if VHS was already returned."
+          },
+          "response": []
+        },
+        {
+          "name": "Rent VHS - Invalid (Missing Fields)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rentals/rent",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rentals", "rent"]
+            },
+            "description": "Test validation - missing vhsId. Should return 400 with validation error details."
+          },
+          "response": []
+        },
+        {
+          "name": "Rent VHS - Invalid User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 999,\n  \"vhsId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rentals/rent",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rentals", "rent"]
+            },
+            "description": "Test error handling - non-existent user. Should return 404 with 'User not found'."
+          },
+          "response": []
+        },
+        {
+          "name": "Rent VHS - Invalid VHS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"vhsId\": 999\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rentals/rent",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rentals", "rent"]
+            },
+            "description": "Test error handling - non-existent VHS. Should return 400 with 'VHS not found'."
+          },
+          "response": []
+        },
+        {
+          "name": "Rent VHS - Already Rented",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 2,\n  \"vhsId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rentals/rent",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rentals", "rent"]
+            },
+            "description": "Test business logic - rent a VHS that is already rented. Should return 400 with 'VHS is already rented'."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ping",
+              "host": ["{{baseUrl}}"],
+              "path": ["ping"]
+            },
+            "description": "Simple health check endpoint"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}

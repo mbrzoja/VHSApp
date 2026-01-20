@@ -3,6 +3,8 @@ package com.example.VHS.controller;
 import com.example.VHS.model.Rental;
 import com.example.VHS.service.RentalService;
 import org.springframework.web.bind.annotation.*;
+import com.example.VHS.dto.RentalRequest;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -21,11 +23,13 @@ public class RentalController {
         return rentalService.getAllRentals();
     }
 
-    @PostMapping("/rent")
-    public Rental rentVhs(@RequestParam Long userId,
-                          @RequestParam Long vhsId) {
-        return rentalService.rentVhs(userId, vhsId);
-    }
+@PostMapping("/rent")
+public Rental rentVhs(@Valid @RequestBody RentalRequest request) {
+    return rentalService.rentVhs(
+            request.getUserId(),
+            request.getVhsId()
+    );
+}
 
     @PostMapping("/{rentalId}/return")
     public Rental returnVhs(@PathVariable Long rentalId) {
