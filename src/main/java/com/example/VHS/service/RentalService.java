@@ -7,6 +7,8 @@ import com.example.VHS.repository.RentalRepository;
 import com.example.VHS.repository.UserRepository;
 import com.example.VHS.repository.VhsRepository;
 import org.springframework.stereotype.Service;
+import com.example.VHS.exception.BadRequestException;
+import com.example.VHS.exception.ResourceNotFoundException;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -27,20 +29,20 @@ public class RentalService {
     }
 
     /**
-     * Rent a VHS to a user
+     * Rentaj VHS korisniku
      */
     public Rental rentVhs(Long userId, Long vhsId) {
 
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         VHS vhs = vhsRepository.findById(vhsId)
-                .orElseThrow(() -> new IllegalArgumentException("VHS not found"));
+                .orElseThrow(() -> new BadRequestException("VHS not found"));
 
-        // Rule: VHS cannot be rented if it's already rented
+        // VHS se ne moze rentat ako je vec rentan
         if (rentalRepository.existsByVhsAndReturnDateIsNull(vhs)) {
-            throw new IllegalStateException("VHS is already rented");
-        }
+    throw new BadRequestException("VHS is already rented");
+}
 
         LocalDate rentalDate = LocalDate.now();
         LocalDate dueDate = rentalDate.plusDays(7); // 7-day rental
@@ -51,7 +53,7 @@ public class RentalService {
     }
 
     /**
-     * Return a VHS
+     * Return za VHS
      */
     public Rental returnVhs(Long rentalId) {
 
@@ -59,8 +61,8 @@ public class RentalService {
                 .orElseThrow(() -> new IllegalArgumentException("Rental not found"));
 
         if (rental.getReturnDate() != null) {
-            throw new IllegalStateException("VHS already returned");
-        }
+    throw new BadRequestException("VHS already returned");
+}
 
         rental.setReturnDate(LocalDate.now());
 
@@ -68,7 +70,7 @@ public class RentalService {
     }
 
     /**
-     * List all rentals
+     * List rentanih
      */
     public List<Rental> getAllRentals() {
         return rentalRepository.findAll();
